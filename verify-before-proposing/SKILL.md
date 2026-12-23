@@ -33,6 +33,7 @@ A goal that belongs to one task (a new interface, a rewrite, a plan) is no reaso
 ## Design
 
 - Do not add a second check where the first one already enforces the rule. If you think the second one gains something (earlier error, no wasted work), say what, and ask.
+- An abstraction (interface, factory, base class, config option) needs a reason that exists today: a second real caller, a deliberate test boundary, or logic that must stay in sync. A possible future caller is not one. If existing code lacks such a reason, that alone is an observation, not a recommendation.
 - A change the user can drop without affecting the others is a separate item. Present it that way.
 
 ## Evidence
