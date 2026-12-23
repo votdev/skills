@@ -3,7 +3,7 @@ name: verify-before-proposing
 description: Use before recommending changes during debugging, refactoring, performance optimization, security analysis, architecture or implementation planning, and code review. Verify the problem, benefit and cost before proposing a fix or redesign. Also use when evaluating or addressing PR feedback, including Copilot and CodeRabbit. Triggers include "can this be simpler?", "is this worth changing?", "fix the review comments" and "look at the latest review".
 metadata:
   author: Volker Theile
-  email: vtheile@suse.com
+  email: votdev@gmx.de
 ---
 
 # Verify before proposing

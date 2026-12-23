@@ -3,7 +3,7 @@ name: pr-review-conventions
 description: Use before reviewing a PR, diff, branch or commit, or drafting review comments. Defines review language, tone and publication rules for any repository. Examples include "review this PR" and "check my changes". Not for addressing review comments the user received.
 metadata:
   author: Volker Theile
-  email: vtheile@suse.com
+  email: votdev@gmx.de
 ---
 
 # PR Review Conventions
