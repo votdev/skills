@@ -1,12 +1,14 @@
 ---
 name: verify-before-proposing
-description: Use before recommending changes during debugging, refactoring, performance optimization, security analysis, architecture or implementation planning, and code review. Verify the problem, benefit and cost before proposing a fix or redesign. Also use when evaluating or addressing PR feedback, including Copilot and CodeRabbit. Triggers include "can this be simpler?", "is this worth changing?", "fix the review comments" and "look at the latest review".
+description: Use before proposing or implementing a non-trivial change to existing code - bug and regression fixes, optimization, refactoring, simplification, security analysis, architecture and planning, code review, and PR feedback including Copilot and CodeRabbit. Verify the problem, benefit and cost first. Also use when a follow-up asks for more, in any language, such as "can this be simpler?", "is this worth changing?", "gibt es Optimierungspotential?", "mach die Optimierung", "fix the review comments" and "look at the latest review".
 metadata:
   author: Volker Theile
   email: votdev@gmx.de
 ---
 
 # Verify before proposing
+
+This covers implementing as well as recommending. Check again when a follow-up asks for more, e.g. another optimization.
 
 A finding can be true and still not be worth a change. Show both: that the code behaves this way, and that someone benefits from changing it.
 
@@ -20,7 +22,7 @@ Answer these for every finding. If it causes no real problem, or you cannot answ
 2. **How does the codebase do it elsewhere?** Count it, do not guess. If your change would be the only exception, it adds inconsistency. Consistency is no reason to keep a pattern that causes the problem from question 1.
 3. **Where does it end?** If the same "problem" exists in hundreds of places, fixing a few is arbitrary. Say how many there are, then leave them alone or propose the whole set as a separate task.
 4. **Can you reproduce it?** Run it, or label it as derived from the code.
-5. **Who notices the change?** Callers that rely on the current behavior, including third parties.
+5. **Who notices the change?** Callers that rely on the current behavior, including third parties. Before you drop or skip an input case, search for the code that produces it. If the system itself creates that input, skipping it is a regression.
 
 A goal that belongs to one task (a new interface, a rewrite, a plan) is no reason to change code outside it.
 
@@ -39,9 +41,9 @@ A goal that belongs to one task (a new interface, a rewrite, a plan) is no reaso
 ## Evidence
 
 - Keep **tested**, **read from the code** and **assumed** apart, in the answer and in plans.
-- Compare before and after on the same input.
+- Compare before and after on the same input. For a regression, include the version before it, and compare competing fixes with the simplest one that works before you refine any of them.
 - Check that the test reached the path: the precondition was really met (a task still running, a file still present) and caching or timing does not explain the result.
-- **Your own claims need the same check.** Look up facts before you argue with them or write them into commits, changelogs, docs or review replies: versions, names, model IDs, history, deployment (e.g. "behind the proxy the user is X", "older releases lack Y"). Use the code, `git log` or tags, not memory or an example.
+- **Your own claims need the same check.** Look up facts before you argue with them or write them into commits, changelogs, docs or review replies: versions, names, model IDs, history, deployment (e.g. "behind the proxy the user is X", "older releases lack Y"). Use the code, `git log` or tags, not memory or an example. When you revise a text, keep its trailers and tell the user about any you add.
 
 ## Recommending
 
@@ -53,6 +55,7 @@ A goal that belongs to one task (a new interface, a rewrite, a plan) is no reaso
 
 - **Write down the goal first.** Take the done criterion from the issue ("Expected Behavior") or the user's task, state it in the conversation, and measure every finding against it.
 - **Count the cost.** Compare the size and new responsibilities of the proposed change with the original task. If a small fix has grown several times over, stop and say so.
+- **"Can this be optimized?" is a question.** "No, leave it" is a valid answer. Otherwise name the gain (measured for performance, concrete for readability), how often it matters, and the expected diff size. If the gain is limited to a rare case and the code gets more complex, recommend leaving it. If the implementation outgrows what the user approved, stop and ask.
 - **A framework limit is a decision, not a task.** If a finding can only be closed by replacing a part of the framework (a store, an access check, a client), list what would have to be rebuilt and ask before you write it. If the guarantee is not available in the platform (e.g. no atomic "annotate and delete"), offer "accept and document" as an option from the start.
 - **Do not stack guards.** Each guard for a narrow window brings its own cases and tests, and the next review finds new windows around them. Prefer a documented limit over a guard, unless it prevents data loss or a security hole.
 - **Question your own code first.** If a finding is about code that was added for an earlier finding, removing that code is the first option, not another guard.
